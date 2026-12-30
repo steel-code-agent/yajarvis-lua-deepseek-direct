@@ -1,0 +1,72 @@
+{
+  "id": "lua-deepseek-direct",
+  "name": "DeepSeek Direct",
+  "version": "1.1.0",
+  "description": "Прямое подключение к DeepSeek. Расход токенов в журнале по каждому запросу.",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "types": [
+    "llm"
+  ],
+  "provides": [
+    "llm"
+  ],
+  "min_core": "0.11.9",
+  "permissions": [
+    "network",
+    "storage"
+  ],
+  "network_allow": [
+    "api.deepseek.com"
+  ],
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "API-ключ DeepSeek",
+      "type": "password",
+      "required": true,
+      "hint": "Сохраните ключ перед проверкой связи. Проверка запрашивает список моделей."
+    },
+    {
+      "key": "model",
+      "label": "Модель по умолчанию",
+      "type": "select",
+      "default": "deepseek-flash",
+      "hint": "Если в профиле ассистента модель не указана, используется эта",
+      "options": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ]
+    },
+    {
+      "key": "effort",
+      "label": "Размышления",
+      "type": "select",
+      "options": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "default": "low",
+      "option_labels": {
+        "off": "Выключены",
+        "low": "Минимальные",
+        "high": "Высокие",
+        "max": "Максимальные"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "check",
+      "label": "Проверить связь и ключ"
+    },
+    {
+      "id": "usage",
+      "label": "Расход токенов и стоимость"
+    }
+  ]
+}

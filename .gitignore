@@ -1,0 +1,5 @@
+*.zip
+.env*
+settings.json
+data/
+plugins-data/
